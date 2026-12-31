@@ -1,23 +1,27 @@
 ﻿export const skills = [
-  { group: "Languages", items: ["Python", "JavaScript", "SQL", "Java", "C++"] },
+  {
+    group: "Languages",
+    items: ["Python", "JavaScript", "SQL", "Java", "C", "C++"],
+  },
   {
     group: "Frontend",
     items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
   },
-  { group: "Backend", items: ["Django", "Node.js", "Express.js", "REST APIs"] },
-  { group: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB"] },
   {
-    group: "Cloud & development",
+    group: "Backend & databases",
     items: [
-      "AWS",
-      "Vercel",
-      "Docker",
-      "Git",
-      "GitHub",
-      "Linux",
-      "Postman",
-      "CI/CD",
+      "Django",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
     ],
+  },
+  {
+    group: "Cloud & developer tools",
+    items: ["AWS", "Vercel", "Docker", "Git", "GitHub", "Postman", "CI/CD"],
   },
   {
     group: "Machine learning & data",
@@ -29,10 +33,19 @@
       "pandas",
       "BeautifulSoup",
       "Matplotlib",
+      "QGIS",
     ],
   },
   {
-    group: "Systems programming",
-    items: ["OpenMP", "MPI", "POSIX Threads", "gprof", "htop", "Valgrind"],
+    group: "Systems & parallel computing",
+    items: [
+      "Linux",
+      "OpenMP",
+      "MPI",
+      "POSIX Threads",
+      "gprof",
+      "htop",
+      "Valgrind",
+    ],
   },
 ];

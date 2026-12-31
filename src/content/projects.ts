@@ -3,7 +3,7 @@ const inventory: Project[] = [
   {
     slug: "nutrition-deficiency-detection",
     title: "AI-Based Nutrition Deficiency Detection",
-    subtitle: "A Comparative Study Using CNN and Machine Learning Models",
+    subtitle: "A Comparative between CNN and Machine Learning Models",
     start: "2026-01",
     end: "2026-05",
     category: "Master's Capstone · Machine Learning & Computer Vision",
@@ -31,11 +31,13 @@ const inventory: Project[] = [
       "The reported accuracy is not presented as independently verified test accuracy. Evaluation split and dataset details are not available here.",
       "Performance on hematological measurements does not establish performance on eye images.",
     ],
-    featured: true,
+    resumeSummary:
+      "Academic anemia study using MobileNetV2 and structured-data classifiers. Random Forest achieved 96.89% dataset accuracy; evaluation details are not published here. No clinical validation is claimed.",
     visual: "nutrition",
   },
   {
     slug: "early-disease-detection",
+    presentation: "summary",
     title: "Early Disease Detection Using Machine Learning",
     start: "2025-08",
     end: "2025-12",
@@ -47,14 +49,12 @@ const inventory: Project[] = [
     details: [
       "Explored machine learning classification related to COVID-19, heart attack, and diabetes in an academic project.",
     ],
-    contribution: "Implemented the project code.",
     outcomes: [],
-    limitations: [
-      "Dataset details, model choices, and evaluation results are not documented here. No clinical validation is claimed.",
-    ],
+    limitations: ["Academic project; no clinical validation is claimed."],
   },
   {
     slug: "molecular-property-prediction",
+    presentation: "summary",
     title: "Molecular Property Prediction Using Graph Neural Networks",
     start: "2025-08",
     end: "2025-12",
@@ -67,9 +67,7 @@ const inventory: Project[] = [
       "An academic project exploring molecular property prediction using graph neural networks.",
     ],
     outcomes: [],
-    limitations: [
-      "Architecture, datasets, frameworks, and results have not been supplied for this overview.",
-    ],
+    limitations: [],
   },
   {
     slug: "multi-tenant-saas-frontend",
@@ -80,9 +78,9 @@ const inventory: Project[] = [
     categories: ["Web Development"],
     technologies: ["JavaScript", "React", "Next.js", "Git", "GitHub", "Vercel"],
     description:
-      "One shared frontend. Client-specific configurations. Routing verified across nine subdomains.",
+      "A shared React and Next.js frontend with nine demonstration subdomains showing how client-provided content would appear.",
     details: [
-      "Built the frontend of a multi-tenant SaaS application for Code IT Consulting, a company supporting more than 60 client websites.",
+      "Built a multi-tenant SaaS frontend prototype during an internship at Code IT Consulting. Nine demonstration subdomains showcased how clients would see their uploaded content.",
       "Dynamic subdomain routing selected client-specific configurations. Reusable React components rendered the corresponding interface from a shared codebase.",
       "Deployed a frontend prototype on Vercel, collaborated with developers and stakeholders to resolve UI issues, and delivered the frontend for backend and database integration.",
     ],
@@ -94,14 +92,16 @@ const inventory: Project[] = [
     ],
     limitations: [
       "Responsibility covered the frontend, not the production backend or database.",
-      "The company's 60+ client websites describe organizational context, not personal production deployments.",
+      "The company’s 60+ websites are held in confidential company repositories and are not showcased here; they are not presented as personal deployments.",
       "All interactive examples on this site use fictional tenants and reserved example domains.",
     ],
-    featured: true,
+    resumeSummary:
+      "Built reusable React and Next.js components and subdomain-based routing for a frontend prototype. Nine demonstration subdomains showcased client-specific content; deployed the prototype on Vercel.",
     visual: "tenant",
   },
   {
     slug: "d4-rotation-equivariance",
+    presentation: "summary",
     title: "Rotation Equivariance in CNNs Using the D4 Group",
     start: "2025-05",
     end: "2025-08",
@@ -114,7 +114,7 @@ const inventory: Project[] = [
       "Explored rotation and reflection equivariance in convolutional neural networks using the D4 symmetry group and the UC Merced satellite imagery dataset.",
     ],
     outcomes: [],
-    limitations: ["No performance metrics are reported in this overview."],
+    limitations: [],
   },
   {
     slug: "parallel-sorting",
@@ -147,7 +147,6 @@ const inventory: Project[] = [
       "No benchmark times or speedup ratios are reported here.",
       "The interactive merge-sort diagram is a sequential illustration of divide-and-merge behavior, not a parallel execution benchmark.",
     ],
-    featured: true,
     visual: "sorting",
   },
   {
@@ -172,6 +171,7 @@ const inventory: Project[] = [
   },
   {
     slug: "software-defects-classification",
+    presentation: "summary",
     title: "Software Defects Classification",
     start: "2024-08",
     end: "2024-12",
@@ -184,9 +184,7 @@ const inventory: Project[] = [
       "Worked on a two-person academic project exploring automated software defect classification.",
     ],
     outcomes: [],
-    limitations: [
-      "Algorithms, datasets, metrics, and individual responsibilities are not specified in the available information.",
-    ],
+    limitations: [],
   },
   {
     slug: "product-authentication",
@@ -237,9 +235,9 @@ const inventory: Project[] = [
     categories: ["Web Development", "Machine Learning", "Computer Vision"],
     technologies: ["Python", "Django", "PostgreSQL", "VGG16", "CNN"],
     description:
-      "A Django application connecting image uploads to plant disease classification and matching recommendations.",
+      "A locally run full-stack Django and PostgreSQL application connecting image uploads to plant disease classification and matching recommendations.",
     details: [
-      "Developed a Django web application backed by PostgreSQL with user authentication and image upload functionality.",
+      "Developed a full-stack Django web application backed by PostgreSQL with user authentication and image upload functionality. The application runs locally.",
       "Integrated a VGG16 classifier into the Django backend to identify plant diseases and display matching pesticide recommendations.",
     ],
     contribution:
@@ -248,11 +246,11 @@ const inventory: Project[] = [
       "Associated with a published research paper in IJIRCCE, June 2024.",
     ],
     limitations: [
+      "Local application; no public production deployment is claimed.",
       "No classification metrics or field-validation results are provided here. Recommendations describe application behavior, not agricultural guidance.",
     ],
     publicationUrl:
       "https://ijircce.com/admin/main/storage/app/pdf/fGL5m6R2DNR1KNtQXtOMoDHYgRVmmjgHQXTa2g1p.pdf",
-    featured: true,
     visual: "plant",
   },
   {
@@ -266,13 +264,13 @@ const inventory: Project[] = [
       "Python",
       "Tkinter",
       "PostgreSQL",
-      "TF-IDF",
+      "CountVectorizer",
       "Cosine Similarity",
     ],
     description:
-      "A content-based desktop application using TF-IDF and cosine similarity for movie recommendations.",
+      "A Tkinter desktop application using count-based text vectorization and cosine similarity to recommend movies.",
     details: [
-      "Developed a content-based movie recommendation application using TF-IDF and cosine similarity.",
+      "Developed a content-based movie recommendation application using CountVectorizer and cosine similarity.",
       "Implemented dataset ingestion, user authentication, database integration, and movie information retrieval.",
     ],
     contribution:
@@ -287,26 +285,7 @@ export const projects = [...inventory].sort(
 );
 export const featuredProjects = [
   "multi-tenant-saas-frontend",
-  "nutrition-deficiency-detection",
-  "parallel-sorting",
   "plant-disease-identification",
+  "parallel-sorting",
+  "nutrition-deficiency-detection",
 ].flatMap((slug) => projects.filter((project) => project.slug === slug));
-export const categories = [
-  "All",
-  "Web Development",
-  "Machine Learning",
-  "Computer Vision",
-  "Systems Programming",
-  "Other",
-] as const;
-export function dateLabel(date: string) {
-  const [year, month] = date.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(year, month - 1)));
-}
-export function duration(project: Project) {
-  return `${dateLabel(project.start)} – ${dateLabel(project.end)}`;
-}

@@ -5,4 +5,5 @@
   number: "202641023372",
   status: "Published Patent Application",
   year: 2026,
+  searchUrl: "https://ipresearch.ipindia.gov.in/",
 };

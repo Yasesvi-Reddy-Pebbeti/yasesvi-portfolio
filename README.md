@@ -1,6 +1,6 @@
 ﻿# Yasesvi Portfolio
 
-Personal software engineering portfolio for Yasesvi Reddy Pebbeti. Original editorial layouts present 12 project case studies, professional experience, publications, a patent application, and a printable public resume.
+Personal software engineering portfolio for Yasesvi Reddy Pebbeti. An editorial introduction leads to professional experience, four selected projects, a 12-project archive, research, and a public resume. A separate About page presents background and involvement.
 
 ## Stack and architecture
 
@@ -14,15 +14,24 @@ No database, account system, application secrets, paid API, tracking, or font CD
 
 Use Node.js 22 LTS, version 22.18.0 or later; Node 24 LTS is also in the declared engine range. Use npm and retain package-lock.json.
 
-From the repository root in Windows PowerShell:
+From the repository root in Windows Command Prompt (CMD):
 
-```powershell
-npm.cmd ci
-npx.cmd playwright install chromium firefox webkit
-npm.cmd run dev
+```cmd
+npm ci
+npm run dev
 ```
 
-Open http://localhost:3000. Use npm.cmd/npx.cmd if PowerShell blocks script launchers. Do not change execution policy.
+Open http://localhost:3000. Browser-engine installation is only needed for browser tests, not normal development. If you use PowerShell instead, use npm.cmd/npx.cmd when script launchers are blocked; do not change execution policy.
+
+Validate the production build and run browser tests when needed:
+
+```cmd
+npm run check
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
+
+The test command starts the production server automatically. To inspect that build yourself, run `npm run start` after building.
 
 ## Commands
 
@@ -39,19 +48,21 @@ Open http://localhost:3000. Use npm.cmd/npx.cmd if PowerShell blocks script laun
 | npm run test:e2e               | Chromium, Firefox, WebKit tests against production                              |
 | node scripts/privacy-check.mjs | Public source/asset pattern review                                              |
 | node scripts/visual-review.mjs | Capture private screenshots and print-review PDF with production server running |
+| node scripts/export-resume.mjs | Export the current HTML resume to an ignored PDF for private review             |
 
-Playwright starts a production server if needed. Reports, traces, and screenshots are ignored private outputs. The print-review PDF is not an approved public downloadable resume.
+Playwright starts a production server if needed. Reports, traces, screenshots, and intermediate resume exports are ignored private outputs. The reviewed download is `public/resume/yasesvi-reddy-pebbeti-resume.pdf`.
 
 ## Features and routes
 
 - /: complete professional overview, four featured projects, experience, skills, research, education, contact.
+- /about: concise background and supplied leadership/volunteer roles; responsibilities are added only when confirmed.
 - /projects: chronological archive, multi-category filters, accurate counts.
-- /projects/[slug]: 12 static case studies with verified details and scope limits.
+- /projects/[slug]: 12 static project routes; sparse academic entries are clearly labeled project summaries.
 - /research: two paper links and a separately labeled published patent application.
-- /resume: reusable content, responsive screen layout, US Letter print styles.
+- /resume: reusable content, readable screen layout, two-page US Letter print layout, and reviewed PDF download.
 - /social-image: original generated sharing image.
 - Custom 404, error boundary, sitemap, robots, original YRP SVG favicon.
-- Interactive fictional tenant routing and a deterministic merge-sort teaching demonstration.
+- Project-specific fictional tenant routing and a deterministic merge-sort teaching demonstration; neither appears in the hero.
 - Persistent system/light/dark themes, reduced motion, keyboard controls, native modal navigation.
 
 ## Structure
@@ -70,11 +81,15 @@ tests/e2e/        Production browser/accessibility tests
 
 ## Content management
 
-Edit src/content. Project follows src/types/portfolio.ts. Use unique stable slugs and YYYY-MM dates. Archive order is completion month descending, then slug ascending. featuredProjects defines an independent curated order.
+Edit src/content. Project follows src/types/portfolio.ts. Use unique stable slugs and YYYY-MM dates. Archive order is completion month descending, then slug ascending. featuredProjects is the single ordered selection for homepage and resume. Optional resumeSummary copy lives with each project. The archive receives summary fields only; formatting/filter labels live in src/lib/project-format.ts.
 
 Only add verified githubUrl, liveUrl, and publicationUrl values when you have permission to share them. Missing optional links and technologies are not rendered. No source/demo URLs were invented. Sparse case studies remain short rather than imply unsupported responsibilities or results.
 
-Theme tokens and layouts live in src/app/globals.css. Monogram geometry is shared visually between the navigation/footer, favicon, and social image. The application works without a downloadable PDF; add a PDF link only after approving a sanitized public document.
+Theme tokens and layouts live in src/app/globals.css. Keep the existing dark/light colors, 1200px content limit, locally served fonts, small spacing/type scale, 2px radius, and reduced-motion support. Monogram geometry is shared visually between the navigation/footer, favicon, and social image.
+
+## Updating the public resume
+
+Edit the centralized content, start the local portfolio server, then run `node scripts/export-resume.mjs`. It exports `artifacts/resume-review.pdf`, checks the visible text for configured privacy patterns, and prints its SHA-256. Inspect both pages, selectable text, links, and metadata. After reviewing, replace the public PDF and update `reviewedResumeHash` in scripts/privacy-check.mjs to the reviewed file's hash. Run the privacy check and rebuild before testing the download. New or altered documents are rejected until their exact bytes have been reviewed. No private source resume or certificate should be copied into public.
 
 ## Privacy and security
 
@@ -90,7 +105,7 @@ Use npm.cmd audit to review dependency advisories; do not run force fixes blindl
 
 Build before running browser tests. The suite covers content, project ordering, filters, all case studies, unknown slugs, themes, mobile navigation, keyboard use, diagrams, sorting, responsive overflow, axe accessibility, headers, privacy patterns, and JavaScript-disabled content.
 
-Responsive testing includes all 15 requested viewport sizes, from 320×568 to 2560×1440. Browser emulation is not physical-device testing. Automated accessibility results are not a claim of complete WCAG compliance.
+Responsive testing covers the homepage from 320×568 to 2560×1440, phone/tablet landscape, and every project route at small mobile width. About, resume downloads, approved content, and origin resolution are also covered. A non-JavaScript mobile navigation fallback keeps all six destinations accessible when scripting is disabled, with inactive menu/theme controls hidden. Browser emulation is not physical-device testing. Automated accessibility results are not a claim of complete WCAG compliance.
 
 Performance goals: Lighthouse performance 95+, LCP <2.5s, INP <200ms, CLS <0.1. Local Lighthouse is a laboratory measurement, not field Core Web Vitals. No tracking is installed to collect real-user data.
 

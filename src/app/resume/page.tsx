@@ -17,7 +17,12 @@ export default function Resume() {
     <div className="shell page-content resume-page">
       <div className="resume-toolbar">
         <p className="eyebrow">Public resume / US Letter</p>
-        <PrintButton />
+        <div className="resume-actions">
+          <a className="button primary" href={profile.resumeUrl} download>
+            Download resume (PDF) <span aria-hidden="true">↓</span>
+          </a>
+          <PrintButton />
+        </div>
       </div>
       <article className="resume-document">
         <header className="resume-heading">
@@ -32,23 +37,18 @@ export default function Resume() {
         </header>
         <section>
           <h2>Professional summary</h2>
-          <p>
-            Software engineer with experience building React and Next.js
-            interfaces, Python data pipelines, and academic machine learning
-            applications. Master&apos;s degree in Computer Science from SUNY
-            Polytechnic Institute.
-          </p>
+          <p>{profile.resumeSummary}</p>
         </section>
         <section>
-          <h2>Technical skills</h2>
-          <dl className="resume-skills">
-            {skills.map((group) => (
-              <div key={group.group}>
-                <dt>{group.group}</dt>
-                <dd>{group.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
+          <h2>Education</h2>
+          {education.map((item) => (
+            <div className="resume-education" key={item.degree}>
+              <p>
+                <strong>{item.degree}</strong> · {item.institution}
+              </p>
+              <span>{item.dates}</span>
+            </div>
+          ))}
         </section>
         <section>
           <h2>Professional experience</h2>
@@ -63,36 +63,30 @@ export default function Resume() {
                 </span>
               </div>
               <ul>
-                {item.bullets.map((bullet) => (
+                {item.homepageBullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
             </div>
           ))}
         </section>
+        <section className="resume-second-page">
+          <h2>Technical skills</h2>
+          <dl className="resume-skills">
+            {skills.map((group) => (
+              <div key={group.group}>
+                <dt>{group.group}</dt>
+                <dd>{group.items.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         <section>
           <h2>Selected projects</h2>
           {featuredProjects.map((project) => (
             <div className="resume-project" key={project.slug}>
               <h3>{project.title}</h3>
-              <p>
-                {project.slug === "nutrition-deficiency-detection"
-                  ? "Academic anemia-screening study using MobileNetV2 and structured-data classifiers; Random Forest achieved 96.89% dataset accuracy, without clinical validation."
-                  : project.slug === "multi-tenant-saas-frontend"
-                    ? "Reusable React components and configuration-based routing; frontend prototype verified across nine subdomains."
-                    : project.description}
-              </p>
-            </div>
-          ))}
-        </section>
-        <section>
-          <h2>Education</h2>
-          {education.map((item) => (
-            <div className="resume-education" key={item.degree}>
-              <p>
-                <strong>{item.degree}</strong> · {item.institution}
-              </p>
-              <span>{item.dates}</span>
+              <p>{project.resumeSummary ?? project.description}</p>
             </div>
           ))}
         </section>

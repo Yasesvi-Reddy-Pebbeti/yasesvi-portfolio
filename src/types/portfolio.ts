@@ -18,10 +18,23 @@ export interface Project {
   contribution?: string;
   outcomes: string[];
   limitations: string[];
-  featured?: boolean;
+  resumeSummary?: string;
+  presentation?: "summary";
   visual?: "tenant" | "nutrition" | "sorting" | "plant";
   githubUrl?: string;
   liveUrl?: string;
   publicationUrl?: string;
   images?: string[];
 }
+export type ProjectSummary = Pick<
+  Project,
+  | "slug"
+  | "title"
+  | "start"
+  | "end"
+  | "category"
+  | "categories"
+  | "technologies"
+  | "description"
+  | "presentation"
+>;

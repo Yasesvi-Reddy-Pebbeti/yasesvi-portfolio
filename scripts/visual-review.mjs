@@ -27,6 +27,7 @@ for (const [name, width, height, theme] of views) {
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 for (const [name, path] of [
   ["archive", "/projects"],
+  ["about", "/about"],
   ["research", "/research"],
   ["resume", "/resume"],
   ["tenant", "/projects/multi-tenant-saas-frontend"],

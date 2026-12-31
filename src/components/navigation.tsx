@@ -1,18 +1,26 @@
 ﻿"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { Monogram } from "./identity";
 import { ThemeToggle } from "./theme";
 const links = [
-  ["Work", "/#work"],
-  ["About", "/#about"],
+  ["Projects", "/projects"],
   ["Experience", "/#experience"],
+  ["About", "/about"],
   ["Research", "/research"],
   ["Resume", "/resume"],
   ["Contact", "/#contact"],
 ];
 export function Navigation() {
+  const pathname = usePathname();
+  function isCurrent(href: string) {
+    return (
+      !href.includes("#") &&
+      (pathname === href || pathname.startsWith(href + "/"))
+    );
+  }
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   function close() {
@@ -31,7 +39,11 @@ export function Navigation() {
         </Link>
         <nav aria-label="Main navigation" className="desktop-nav">
           {links.map(([label, href]) => (
-            <Link key={label} href={href}>
+            <Link
+              key={label}
+              href={href}
+              aria-current={isCurrent(href) ? "page" : undefined}
+            >
               {label}
             </Link>
           ))}
@@ -87,7 +99,13 @@ export function Navigation() {
             </div>
             <nav aria-label="Mobile navigation">
               {links.map(([label, href], index) => (
-                <Link href={href} key={label} onClick={close} tabIndex={0}>
+                <Link
+                  href={href}
+                  key={label}
+                  onClick={close}
+                  tabIndex={0}
+                  aria-current={isCurrent(href) ? "page" : undefined}
+                >
                   <span className="mono">0{index + 1}</span>
                   {label}
                 </Link>
@@ -97,6 +115,22 @@ export function Navigation() {
           </div>
         </dialog>
       </div>
+      <noscript>
+        <nav
+          className="shell no-script-nav"
+          aria-label="Navigation without JavaScript"
+        >
+          {links.map(([label, href]) => (
+            <a
+              key={label}
+              href={href}
+              aria-current={isCurrent(href) ? "page" : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </noscript>
     </header>
   );
 }

@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects, duration } from "@/content/projects";
+import { projects } from "@/content/projects";
+import { duration } from "@/lib/project-format";
 import { ProjectVisual } from "@/components/project-visual";
 import { pageMetadata } from "@/lib/metadata";
 export const dynamicParams = false;
@@ -37,6 +38,9 @@ export default async function ProjectPage({
       {project.subtitle && <p className="case-subtitle">{project.subtitle}</p>}
       <p className="mono case-date">{duration(project)}</p>
       <p className="page-intro">{project.description}</p>
+      {project.presentation === "summary" && (
+        <p className="summary-label mono">Project summary</p>
+      )}
       {project.visual && (
         <div className="case-visual">
           <ProjectVisual kind={project.visual} />
@@ -44,7 +48,11 @@ export default async function ProjectPage({
       )}
       <div className="case-body">
         <section>
-          <h2>Overview</h2>
+          <h2>
+            {project.presentation === "summary"
+              ? "Project summary"
+              : "Overview"}
+          </h2>
           {project.details.map((detail) => (
             <p key={detail}>{detail}</p>
           ))}

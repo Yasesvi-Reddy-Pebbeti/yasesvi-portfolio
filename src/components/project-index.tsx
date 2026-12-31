@@ -1,9 +1,9 @@
 ﻿"use client";
 import { useState } from "react";
 import Link from "next/link";
-import { categories, duration } from "@/content/projects";
-import type { Project } from "@/types/portfolio";
-export function ProjectIndex({ projects }: { projects: Project[] }) {
+import { categories, duration } from "@/lib/project-format";
+import type { ProjectSummary } from "@/types/portfolio";
+export function ProjectIndex({ projects }: { projects: ProjectSummary[] }) {
   const [filter, setFilter] = useState<(typeof categories)[number]>("All");
   const visible = projects.filter(
     (project) => filter === "All" || project.categories.includes(filter),
@@ -43,7 +43,10 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
               {String(index + 1).padStart(2, "0")}
             </span>
             <div>
-              <p className="eyebrow">{project.category}</p>
+              <p className="eyebrow">
+                {project.category}
+                {project.presentation === "summary" && " · Project summary"}
+              </p>
               <h2>
                 <Link href={`/projects/${project.slug}`}>
                   {project.title}

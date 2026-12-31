@@ -10,11 +10,16 @@ export function pageMetadata(
     title: path === "/" ? { absolute: title } : title,
     description,
     alternates: origin ? { canonical: new URL(path, origin) } : undefined,
-    robots: isPreview ? { index: false, follow: false } : undefined,
+    robots: {
+      index: Boolean(origin) && !isPreview,
+      follow: Boolean(origin) && !isPreview,
+    },
     openGraph: {
       title: path === "/" ? { absolute: title } : title,
       description,
       type: "website",
+      siteName: "Yasesvi Portfolio",
+      locale: "en_US",
       ...(origin
         ? {
             url: new URL(path, origin),

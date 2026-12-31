@@ -27,9 +27,10 @@ export const metadata: Metadata = {
   },
   description:
     "Software engineer with experience in full-stack development, machine learning, data processing, and academic research. Explore projects, professional experience, and publications.",
-  robots: isPreview
-    ? { index: false, follow: false }
-    : { index: true, follow: true },
+  robots:
+    isPreview || !origin
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
   ...(origin
     ? {
         alternates: { canonical: origin },
@@ -70,7 +71,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        {origin && (
+        {origin && !isPreview && (
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

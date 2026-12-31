@@ -1,14 +1,16 @@
 ﻿// Only an explicitly configured origin or Vercel's production environment may supply public URLs.
-export function getSiteUrl(): URL | undefined {
+export function getSiteUrl(
+  environment: Record<string, string | undefined> = process.env,
+): URL | undefined {
   const value =
-    process.env.SITE_URL ??
-    (process.env.VERCEL_ENV === "production"
-      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+    environment.SITE_URL ??
+    (environment.VERCEL_ENV === "production"
+      ? environment.VERCEL_PROJECT_PRODUCTION_URL
       : undefined);
   if (!value) return undefined;
   try {
     const url = new URL(
-      value.startsWith("https://") ? value : `https://${value}`,
+      /^https?:\/\//i.test(value) ? value : `https://${value}`,
     );
     if (
       url.protocol !== "https:" ||

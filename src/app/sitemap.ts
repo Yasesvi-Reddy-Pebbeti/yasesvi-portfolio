@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!origin || isPreview) return [];
   return [
     "/",
+    "/about",
     "/projects",
     "/research",
     "/resume",

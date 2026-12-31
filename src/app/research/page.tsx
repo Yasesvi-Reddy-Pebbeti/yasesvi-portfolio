@@ -26,11 +26,14 @@ export default function Research() {
             <span className="mono">0{index + 1}</span>
             <div>
               <p className="eyebrow">
-                {item.journal} / {item.date}
+                {item.journal} /{" "}
+                <time dateTime={item.published}>{item.date}</time>
               </p>
               <h3>
                 <a href={item.url}>{item.title} ↗</a>
               </h3>
+              <p className="publication-authors">{item.authors.join(", ")}</p>
+              <p className="publication-venue">{item.venue}</p>
               <a className="text-link" href={item.url}>
                 Read paper (PDF) ↗
                 <span className="sr-only">: {item.title}</span>
@@ -62,6 +65,13 @@ export default function Research() {
             Published application; this status does not indicate a granted
             patent.
           </p>
+          <p className="patent-search-note">
+            Search the official Indian patent portal using application number{" "}
+            {patent.number}. The portal may require a CAPTCHA.
+          </p>
+          <a href={patent.searchUrl} className="text-link">
+            Search the official patent portal ↗
+          </a>
         </article>
       </section>
     </div>

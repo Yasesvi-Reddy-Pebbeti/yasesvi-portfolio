@@ -1,20 +1,21 @@
 ﻿import Link from "next/link";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { profile } from "@/content/profile";
-import { featuredProjects, duration } from "@/content/projects";
+import { featuredProjects, projects } from "@/content/projects";
+import { duration } from "@/lib/project-format";
 import { experience } from "@/content/experience";
 import { skills } from "@/content/skills";
 import { education } from "@/content/education";
 import { publications } from "@/content/publications";
 import { patent } from "@/content/patent";
-import { TenantDemo } from "@/components/tenant-demo";
-import { ProjectVisual } from "@/components/project-visual";
 import { pageMetadata } from "@/lib/metadata";
+
 export const metadata = pageMetadata(
   "Yasesvi Reddy Pebbeti | Software Engineer",
-  "Software engineer working across web applications, data pipelines, and applied machine learning. Explore projects, experience, and research.",
+  "Early-career software engineer with experience in web applications, Python research pipelines, and academic machine learning. Explore experience, projects, and research.",
   "/",
 );
+
 function SectionHeading({
   number,
   title,
@@ -33,14 +34,15 @@ function SectionHeading({
     </div>
   );
 }
+
 export default function Home() {
   return (
     <div className="shell">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow hero-kicker">
-            <span className="hero-role">Software Engineer</span>{" "}
-            <span>United States</span>
+            <span className="hero-role">{profile.title}</span>
+            <span>{profile.location}</span>
           </p>
           <h1 id="hero-title">
             Yasesvi
@@ -61,76 +63,46 @@ export default function Home() {
             <a href={profile.linkedin}>LinkedIn ↗</a>
           </div>
         </div>
-        <div className="hero-diagram">
-          <p className="eyebrow">A closer look at the engineering</p>
-          <TenantDemo />
-        </div>
+        <aside className="hero-highlights" aria-label="Professional highlights">
+          <p className="eyebrow">Background at a glance</p>
+          <dl>
+            <div>
+              <dt>Education</dt>
+              <dd>
+                Master’s in Computer Science
+                <span>SUNY Polytechnic Institute</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Experience</dt>
+              <dd>
+                Two internships<span>Frontend development and research</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Research & data</dt>
+              <dd>
+                Graduate Assistant
+                <span>Python pipelines and faculty research</span>
+              </dd>
+            </div>
+          </dl>
+        </aside>
       </section>
-      <section id="work" className="section work-section">
-        <SectionHeading number="01" title="Selected Work">
-          <div className="heading-line">
-            <h2>
-              Built to understand.
-              <br />
-              <span className="muted">Designed to work.</span>
-            </h2>
-            <Link className="text-link" href="/projects">
-              All 12 projects <ArrowUpRight size={18} />
-            </Link>
-          </div>
+      <section id="about" className="section about-summary">
+        <SectionHeading number="01" title="About">
+          <h2>Software, data, and applied research.</h2>
         </SectionHeading>
-        {featuredProjects.map((project, index) => (
-          <article
-            className={`featured-project featured-${index + 1}`}
-            key={project.slug}
-          >
-            <div className="project-copy">
-              <div className="project-meta">
-                <span className="mono">0{index + 1}</span>
-                <span className="mono">{duration(project)}</span>
-              </div>
-              <p className="eyebrow">{project.category}</p>
-              <h3>
-                <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-              </h3>
-              <p>{project.description}</p>
-              <p className="project-contribution">{project.contribution}</p>
-              {project.outcomes[0] && (
-                <p className="outcome">{project.outcomes[0]}</p>
-              )}
-              <p className="tech-list">{project.technologies.join(" · ")}</p>
-              <Link className="text-link" href={`/projects/${project.slug}`}>
-                View case study <ArrowUpRight size={18} />
-                <span className="sr-only">: {project.title}</span>
-              </Link>
-            </div>
-            <div className="project-art">
-              <ProjectVisual kind={project.visual} compact />
-            </div>
-          </article>
-        ))}
-      </section>
-      <section id="about" className="section about-section">
-        <SectionHeading number="02" title="About" />
-        <div className="split-content">
-          <h2>
-            Applications, data,
-            <br />
-            and the systems
-            <br />
-            <span className="muted">behind them.</span>
-          </h2>
-          <div className="prose">
-            <p>{profile.about}</p>
-            <Link className="text-link" href="/resume">
-              View my resume <ArrowUpRight size={18} />
-            </Link>
-          </div>
+        <div className="prose">
+          <p>{profile.about}</p>
+          <Link className="text-link" href="/about">
+            More about me <ArrowUpRight size={18} />
+          </Link>
         </div>
       </section>
       <section id="experience" className="section">
-        <SectionHeading number="03" title="Experience">
-          <h2>Work in practice.</h2>
+        <SectionHeading number="02" title="Experience">
+          <h2>Professional experience</h2>
         </SectionHeading>
         <div className="experience-list">
           {experience.map((item) => (
@@ -147,11 +119,49 @@ export default function Home() {
                 <h3>{item.role}</h3>
                 <p className="organization">{item.organization}</p>
                 <ul>
-                  {item.bullets.map((bullet) => (
+                  {item.homepageBullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="work" className="section work-section">
+        <SectionHeading number="03" title="Projects">
+          <div className="heading-line">
+            <h2>Selected engineering projects</h2>
+            <Link className="text-link" href="/projects">
+              All {projects.length} projects <ArrowUpRight size={18} />
+            </Link>
+          </div>
+        </SectionHeading>
+        <div className="featured-grid">
+          {featuredProjects.map((project, index) => (
+            <article className="project-preview" key={project.slug}>
+              <div className="project-meta">
+                <span className="mono">0{index + 1}</span>
+                <span className="mono">{duration(project)}</span>
+              </div>
+              <p className="eyebrow">{project.category}</p>
+              <h3>
+                <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+              </h3>
+              <p className="project-description">{project.description}</p>
+              {project.contribution && (
+                <p className="project-contribution">
+                  <span>My contribution</span>
+                  {project.contribution}
+                </p>
+              )}
+              <p className="tech-list">
+                {project.technologies.slice(0, 5).join(" · ")}
+              </p>
+              <Link className="text-link" href={`/projects/${project.slug}`}>
+                View project <ArrowUpRight size={18} />
+                <span className="sr-only">: {project.title}</span>
+              </Link>
             </article>
           ))}
         </div>
@@ -169,8 +179,24 @@ export default function Home() {
           ))}
         </dl>
       </section>
+      <section className="section" id="education">
+        <SectionHeading number="05" title="Education">
+          <h2>Education</h2>
+        </SectionHeading>
+        <div className="education-list">
+          {education.map((item) => (
+            <article key={item.degree}>
+              <p className="mono">{item.dates}</p>
+              <div>
+                <h3>{item.degree}</h3>
+                <p>{item.institution}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="section" id="research">
-        <SectionHeading number="05" title="Research">
+        <SectionHeading number="06" title="Research">
           <div className="heading-line">
             <h2>Beyond implementation.</h2>
             <Link className="text-link" href="/research">
@@ -182,7 +208,8 @@ export default function Home() {
           {publications.map((item) => (
             <article key={item.title}>
               <p className="eyebrow">
-                {item.journal} / {item.date}
+                {item.journal} /{" "}
+                <time dateTime={item.published}>{item.date}</time>
               </p>
               <h3>
                 <a href={item.url}>
@@ -201,22 +228,8 @@ export default function Home() {
           </span>
         </p>
       </section>
-      <section className="section" id="education">
-        <SectionHeading number="06" title="Education" />
-        <div className="education-list">
-          {education.map((item) => (
-            <article key={item.degree}>
-              <p className="mono">{item.dates}</p>
-              <div>
-                <h3>{item.degree}</h3>
-                <p>{item.institution}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
       <section id="contact" className="section contact-section">
-        <p className="eyebrow">Contact / United States</p>
+        <p className="eyebrow">Contact / {profile.location}</p>
         <h2>
           Get in touch<span className="accent">.</span>
         </h2>

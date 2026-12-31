@@ -17,7 +17,31 @@ export default function Projects() {
         Applications, experiments, and systems. A chronological record of what I
         built and what I investigated.
       </p>
-      <ProjectIndex projects={projects} />
+      <ProjectIndex
+        projects={projects.map(
+          ({
+            slug,
+            title,
+            start,
+            end,
+            category,
+            categories,
+            technologies,
+            description,
+            presentation,
+          }) => ({
+            slug,
+            title,
+            start,
+            end,
+            category,
+            categories,
+            technologies,
+            description,
+            presentation,
+          }),
+        )}
+      />
     </div>
   );
 }
